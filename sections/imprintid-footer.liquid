@@ -38,13 +38,21 @@
         <h2>{{ section.settings.account_heading }}</h2>
         <a href="/pages/wishlist">My Wishlist</a>
         <a href="{{ routes.account_url }}">Edit Profile</a>
-        <h2 class="ii-footer__subheading">{{ section.settings.social_heading }}</h2>
-        <div class="ii-footer__socials">
-          {% if settings.social_facebook_link != blank %}<a href="{{ settings.social_facebook_link }}" aria-label="Facebook">f</a>{% endif %}
-          {% if settings.social_instagram_link != blank %}<a href="{{ settings.social_instagram_link }}" aria-label="Instagram">◎</a>{% endif %}
-          {% if settings.social_youtube_link != blank %}<a href="{{ settings.social_youtube_link }}" aria-label="YouTube">▶</a>{% endif %}
-          {% if settings.social_pinterest_link != blank %}<a href="{{ settings.social_pinterest_link }}" aria-label="Pinterest">p</a>{% endif %}
-        </div>
+        {%- liquid
+          assign has_social_links = false
+          if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_pinterest_link != blank
+            assign has_social_links = true
+          endif
+        -%}
+        {%- if has_social_links -%}
+          <h2 class="ii-footer__subheading">{{ section.settings.social_heading }}</h2>
+          <div class="ii-footer__socials">
+            {% if settings.social_facebook_link != blank %}<a href="{{ settings.social_facebook_link }}" aria-label="Facebook">f</a>{% endif %}
+            {% if settings.social_instagram_link != blank %}<a href="{{ settings.social_instagram_link }}" aria-label="Instagram">◎</a>{% endif %}
+            {% if settings.social_youtube_link != blank %}<a href="{{ settings.social_youtube_link }}" aria-label="YouTube">▶</a>{% endif %}
+            {% if settings.social_pinterest_link != blank %}<a href="{{ settings.social_pinterest_link }}" aria-label="Pinterest">p</a>{% endif %}
+          </div>
+        {%- endif -%}
       </div>
 
       <div class="ii-footer__column">

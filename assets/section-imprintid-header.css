@@ -862,3 +862,86 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (min-width: 1100px) {
+  .ii-header {
+    width: 100%;
+    min-height: 132px;
+  }
+
+  .ii-header .ii-shell {
+    width: min(100% - 60px, var(--ii-shell));
+  }
+
+  .ii-announcement,
+  .ii-announcement__inner {
+    min-height: 36px;
+  }
+
+  .ii-mainbar,
+  .ii-mainbar__inner {
+    min-height: 96px;
+  }
+
+  .ii-mainbar__inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ii-logo {
+    flex: 0 0 190px;
+    width: 190px;
+    height: 63px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ii-logo img {
+    width: 190px;
+    height: 45px;
+    object-fit: contain;
+  }
+
+  .ii-categories {
+    flex: 0 0 auto;
+    height: 96px;
+  }
+
+  .ii-brandnav {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 96px;
+  }
+
+  .ii-brandnav__item {
+    height: 96px;
+  }
+
+  .ii-search {
+    flex: 0 1 240px;
+    min-width: 195px;
+  }
+
+  .ii-search__form,
+  .ii-search__form > input[type='search'] {
+    height: 40px;
+  }
+
+  .ii-meeting {
+    flex: 0 0 140px;
+    width: 140px;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+
+  .ii-meeting svg {
+    width: 18px;
+    height: 18px;
+  }
+}

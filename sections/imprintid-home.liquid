@@ -6,7 +6,7 @@
   endif
 %}
 
-<section class="ii-home">
+<section class="ii-home{% unless section.settings.show_tile_copy %} ii-home--hide-tile-copy{% endunless %}">
   <div class="ii-home__shell">
     <div class="ii-hero">
       <a class="ii-hero__primary" href="{{ hero_product.url | default: routes.all_products_collection_url }}">
@@ -123,9 +123,15 @@
     {% if top_collection != blank %}
       <div class="ii-section-heading">
         <h2>{{ section.settings.top_heading }}</h2>
-        <a href="{{ top_collection.url }}">{{ section.settings.top_link_label }}</a>
+        <div class="ii-section-heading__actions">
+          <div class="ii-product-rail-controls" data-ii-rail-controls hidden>
+            <button type="button" data-ii-rail-prev aria-label="Previous products">&#8249;</button>
+            <button type="button" data-ii-rail-next aria-label="Next products">&#8250;</button>
+          </div>
+          <a href="{{ top_collection.url }}">{{ section.settings.top_link_label }}</a>
+        </div>
       </div>
-      <div class="ii-product-rail">
+      <div class="ii-product-rail" data-ii-product-rail>
         {% for product in top_collection.products limit: section.settings.products_to_show %}
           <article class="ii-product-card">
             <a class="ii-product-card__media" href="{{ product.url }}">
@@ -167,23 +173,25 @@
 {% stylesheet %}
   .ii-home { background: #fff; color: var(--ii-ink, #1f2023); font-family: Arial, Helvetica, sans-serif; }
   .ii-home * { box-sizing: border-box; }
-  .ii-home__shell { width: min(var(--ii-shell, 1490px), calc(100% - 96px)); margin-inline: auto; padding: 14px 0 76px; }
-  .ii-hero { min-height: 535px; display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(320px, .95fr); gap: 14px; }
+  .ii-home__shell { width: min(var(--ii-shell, 1490px), calc(100% - 60px)); margin-inline: auto; padding: 14px 0 76px; }
+  .ii-hero { min-height: 405px; display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(300px, 1fr); gap: clamp(20px, 3.5vw, 60px); }
   .ii-hero__primary, .ii-hero-tile, .ii-merch-card { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; background: #e8e8e8; }
+  .ii-hero__primary { min-height: 405px; }
   .ii-hero__primary > img, .ii-hero-tile > img, .ii-merch-card > img, .ii-placeholder { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .55s ease; }
   .ii-hero__primary:hover > img, .ii-hero-tile:hover > img, .ii-merch-card:hover > img { transform: scale(1.025); }
   .ii-hero__shade, .ii-hero-tile__shade, .ii-merch-card__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .76), rgb(0 0 0 / .18) 68%, rgb(0 0 0 / .08)); }
-  .ii-hero__copy { position: absolute; left: clamp(28px, 4vw, 70px); bottom: clamp(34px, 5vw, 72px); width: min(520px, calc(100% - 60px)); display: grid; justify-items: start; gap: 12px; }
+  .ii-hero__copy { position: absolute; left: clamp(28px, 4vw, 70px); bottom: clamp(34px, 5vw, 72px); width: min(520px, calc(100% - 60px)); display: grid; justify-items: start; gap: 12px; color: #fff; text-shadow: 0 1px 10px rgb(0 0 0 / .35); }
   .ii-hero__heading { max-width: 470px; margin: 0; color: #fff; font-size: clamp(36px, 4.3vw, 68px); line-height: .98; letter-spacing: -.035em; text-shadow: 0 2px 18px rgb(0 0 0 / .35); }
-  .ii-hero__copy { color: #fff; text-shadow: 0 1px 10px rgb(0 0 0 / .35); }
   .ii-hero__copy > span:not(.ii-button):not(.ii-hero__eyebrow) { font-size: 17px; line-height: 1.5; }
   .ii-hero__eyebrow { color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .ii-hero__tiles { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+  .ii-hero__tiles { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; min-height: 405px; }
   .ii-hero-tile:first-child { grid-column: 1 / -1; }
   .ii-hero-tile__shade { background: linear-gradient(0deg, rgb(0 0 0 / .55), transparent 70%); }
   .ii-hero-tile__copy { position: absolute; inset: auto 22px 20px; display: grid; justify-items: start; gap: 7px; }
   .ii-hero-tile__copy strong { font-size: clamp(19px, 1.5vw, 26px); line-height: 1.05; }
   .ii-hero-tile__copy > span:not(.ii-button) { font-size: 13px; }
+  .ii-home--hide-tile-copy .ii-hero-tile__copy,
+  .ii-home--hide-tile-copy .ii-hero-tile__shade { display: none; }
   .ii-button { min-height: 37px; display: inline-flex; align-items: center; justify-content: center; padding: 9px 20px; border: 1px solid currentColor; border-radius: 3px; font-size: 13px; font-weight: 800; text-decoration: none; transition: .2s ease; }
   .ii-button--light { margin-top: 4px; background: #fff; color: #222; border-color: #fff; }
   .ii-button--light:hover { background: var(--ii-blue, #398aca); color: #fff; border-color: var(--ii-blue, #398aca); }
@@ -193,31 +201,37 @@
   .ii-section-heading--center { justify-content: center; }
   .ii-section-heading h2 { margin: 0; font-size: clamp(25px, 2.4vw, 38px); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; }
   .ii-section-heading a { color: var(--ii-blue, #398aca); font-size: 14px; font-weight: 800; text-underline-offset: 4px; }
+  .ii-section-heading__actions { display: flex; align-items: center; gap: 16px; }
+  .ii-product-rail-controls { display: flex; gap: 8px; }
+  .ii-product-rail-controls[hidden] { display: none; }
+  .ii-product-rail-controls button { appearance: none; min-width: 40px; min-height: 36px; padding: 4px 12px; border: 1px solid #cfd1d3; border-radius: 3px; background: #fff; color: var(--ii-ink, #1f2023); font-size: 18px; line-height: 1; cursor: pointer; }
+  .ii-product-rail-controls button:hover:not(:disabled) { border-color: var(--ii-blue, #398aca); color: var(--ii-blue, #398aca); }
+  .ii-product-rail-controls button:disabled { opacity: .4; cursor: not-allowed; }
   .ii-brand-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
-  .ii-brand-card { display: grid; color: var(--ii-ink, #1f2023); text-decoration: none; background: #fff; border: 1px solid #dedfe1; }
-  .ii-brand-card__media { aspect-ratio: 1.25; overflow: hidden; background: #f0f1f1; }
+  .ii-brand-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; color: var(--ii-ink, #1f2023); text-decoration: none; background: #fff; border: 1px solid #dedfe1; }
+  .ii-brand-card__media { aspect-ratio: 1.05; overflow: hidden; background: #f0f1f1; }
   .ii-brand-card__media img, .ii-brand-card__media svg { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .4s ease; }
   .ii-brand-card:hover img { transform: scale(1.035); }
   .ii-brand-card__body { min-height: 78px; display: grid; align-content: center; gap: 5px; padding: 14px 16px; }
   .ii-brand-card__body strong { font-size: 20px; text-transform: uppercase; }
   .ii-brand-card__body span { color: #666; font-size: 13px; }
-  .ii-merch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .ii-merch-card { min-height: 390px; }
+  .ii-merch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ii-merch-card { min-height: 340px; }
   .ii-merch-card__shade { background: linear-gradient(90deg, rgb(0 0 0 / .62), rgb(0 0 0 / .06) 75%); }
   .ii-merch-card__copy { position: absolute; left: 34px; bottom: 32px; max-width: 60%; display: grid; justify-items: start; gap: 8px; }
   .ii-merch-card__copy strong { font-size: clamp(26px, 2.4vw, 42px); line-height: 1; }
   .ii-merch-card__copy > span:not(.ii-button) { font-size: 14px; line-height: 1.4; }
   .ii-home__center { margin-top: 28px; text-align: center; }
-  .ii-product-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 16px; overflow-x: auto; padding-bottom: 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
-  .ii-product-card { min-width: 0; scroll-snap-align: start; border: 1px solid #e0e1e3; background: #fff; }
+  .ii-product-rail { display: flex; gap: 16px; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 14px; }
+  .ii-product-card { flex: 0 0 clamp(190px, 20vw, 240px); min-width: 0; scroll-snap-align: start; border: 1px solid #e0e1e3; background: #fff; }
   .ii-product-card__media { aspect-ratio: 1; display: block; overflow: hidden; background: #f5f5f4; }
   .ii-product-card__media img, .ii-product-card__media svg { width: 100%; height: 100%; display: block; object-fit: contain; transition: transform .35s ease; }
   .ii-product-card:hover img { transform: scale(1.04); }
   .ii-product-card__body { min-height: 86px; display: grid; align-content: space-between; gap: 8px; padding: 13px; }
   .ii-product-card__body a { color: var(--ii-ink, #1f2023); font-size: 14px; line-height: 1.35; text-decoration: none; }
   .ii-product-card__body span { color: var(--ii-blue, #398aca); font-size: 14px; font-weight: 800; }
-  .ii-tool-grid { margin-top: 68px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .ii-tool-card { min-height: 114px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 15px; padding: 22px; color: #fff; text-decoration: none; background: #292b2e; }
+  .ii-tool-grid { margin-top: 68px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .ii-tool-card { min-height: 138px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 15px; padding: 22px; color: #fff; text-decoration: none; background: #292b2e; }
   .ii-tool-card--blue { background: #398aca; }
   .ii-tool-card--gold { background: #d89b2d; }
   .ii-tool-card--light { color: #202124; background: #eceeef; }
@@ -228,79 +242,66 @@
   .ii-tool-card__arrow { font-size: 24px; }
   @media (max-width: 1000px) {
     .ii-home__shell { width: min(100% - 40px, var(--ii-shell, 1490px)); }
-    .ii-hero { min-height: auto; grid-template-columns: 1fr; }
-    .ii-hero__primary { min-height: 540px; }
-    .ii-hero__tiles { min-height: 480px; }
-    .ii-brand-grid { grid-template-columns: 1fr 1fr; }
-    .ii-tool-grid { grid-template-columns: 1fr 1fr; }
+    .ii-hero { min-height: auto; grid-template-columns: 1fr; gap: 16px; }
+    .ii-hero__primary { min-height: 440px; }
+    .ii-hero__tiles { min-height: 440px; }
+    .ii-brand-grid, .ii-tool-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 650px) {
     .ii-home__shell { width: min(100% - 28px, var(--ii-shell, 1490px)); padding-top: 10px; }
-    .ii-hero__primary { min-height: 500px; }
+    .ii-hero__primary { min-height: 380px; }
     .ii-hero__copy { left: 24px; bottom: 28px; width: calc(100% - 48px); }
-    .ii-hero__tiles { min-height: 760px; grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
+    .ii-hero__tiles { min-height: 540px; grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); }
     .ii-hero-tile:first-child { grid-column: auto; }
-    .ii-section-heading { margin-top: 46px; }
+    .ii-section-heading { margin-top: 46px; flex-wrap: wrap; }
     .ii-brand-grid, .ii-merch-grid, .ii-tool-grid { grid-template-columns: 1fr; }
-    .ii-merch-card { min-height: 360px; }
+    .ii-merch-card { min-height: 280px; }
     .ii-merch-card__copy { left: 24px; bottom: 24px; max-width: 82%; }
-    .ii-product-rail { grid-auto-columns: 74%; }
+    .ii-product-card { flex-basis: min(72vw, 230px); }
   }
 {% endstylesheet %}
 
-<style>
-    /* Desktop dimensions requested for the homepage layout */
-      .ii-hero { display: block; }
-        .ii-hero__primary { width: min(1499px, 100%); height: 438px; }
-          .ii-hero__tiles { display: none; }
-          
-            .ii-brand-grid { grid-template-columns: repeat(4, 290px); gap: 15px; }
-              .ii-brand-card { width: 290px; height: 356px; grid-template-rows: minmax(0, 1fr) auto; }
-                .ii-brand-card__media { height: 278px; aspect-ratio: auto; }
-                
-                  .ii-merch-grid { grid-template-columns: repeat(2, 580px); gap: 16px; }
-                    .ii-merch-card { width: 580px; height: 95px; }
-                    
-                      @media screen and (max-width: 1200px) {
-                          .ii-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-                              .ii-brand-card { width: 100%; }
-                                  .ii-merch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-                                      .ii-merch-card { width: 100%; }
-                                        }
-                                        
-                                          @media screen and (max-width: 749px) {
-                                              .ii-hero__primary { height: auto; min-height: 438px; }
-                                                  .ii-brand-grid, .ii-merch-grid { grid-template-columns: 1fr; }
-                                                      .ii-brand-card { width: 100%; height: auto; }
-                                                          .ii-brand-card__media { height: auto; aspect-ratio: 1.25; }
-                                                              .ii-merch-card { width: 100%; height: 95px; }
-                                                                }
-                                                                </style>
-                                                                
-                                                                <style>
-/* Preserve existing hero and service-link sizing; revert selected section overrides */
-.ii-home__shell{width:min(100% - 40px,1499px)!important;max-width:1499px!important;margin:0 auto!important}
-.ii-hero{display:grid!important;grid-template-columns:719px 699px!important;gap:81px!important;height:438px!important;min-height:438px!important}
-.ii-hero__primary{width:719px!important;height:405px!important;min-height:405px!important}
-.ii-hero__tiles{display:grid!important;width:699px!important;height:405px!important;min-height:405px!important;grid-template-columns:340px 340px!important;grid-template-rows:187px 201px!important;gap:17px 19px!important}
-.ii-hero-tile:first-child{grid-column:1/-1!important}.ii-hero-tile__copy{display:none!important}
-.ii-tool-grid{width:1200px!important;max-width:1200px!important;height:138px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}.ii-tool-card{width:auto!important;height:138px!important;min-height:138px!important}
-@media screen and (max-width:1200px){.ii-hero{grid-template-columns:minmax(0,719px) minmax(0,699px)!important;gap:24px!important;overflow:hidden!important}.ii-hero__primary,.ii-hero__tiles{width:100%!important}}
-@media screen and (max-width:749px){.ii-hero{display:block!important;height:auto!important;min-height:438px!important}.ii-hero__primary{width:100%!important;height:auto!important;min-height:438px!important}.ii-hero__tiles{display:none!important}}
+<script>
+  (() => {
+    const initProductRails = (root = document) => {
+      root.querySelectorAll('[data-ii-product-rail]').forEach((rail) => {
+        if (rail.dataset.controlsReady === 'true') return;
+        const container = rail.closest('.ii-home');
+        const controls = container?.querySelector('[data-ii-rail-controls]');
+        const prev = controls?.querySelector('[data-ii-rail-prev]');
+        const next = controls?.querySelector('[data-ii-rail-next]');
+        if (!controls || !prev || !next) return;
 
-@media screen and (min-width:1001px){
-  .ii-home__shell{overflow:hidden!important}
-  .ii-hero{overflow:hidden!important}
-  .ii-hero__tiles{overflow:hidden!important}
-}
-</style>
-                                                                  {% schema %}
+        rail.dataset.controlsReady = 'true';
+        const update = () => {
+          const overflows = rail.scrollWidth - rail.clientWidth > 2;
+          controls.hidden = !overflows;
+          prev.disabled = rail.scrollLeft <= 1;
+          next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+        };
+
+        prev.addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth * 0.8, behavior: 'smooth' }));
+        next.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth * 0.8, behavior: 'smooth' }));
+        rail.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      });
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => initProductRails());
+    else initProductRails();
+    document.addEventListener('shopify:section:load', (event) => initProductRails(event.target));
+  })();
+</script>
+
+{% schema %}
 {
   "name": "ImprintID homepage",
   "tag": "section",
   "class": "section",
   "settings": [
     { "type": "header", "content": "Hero" },
+    { "type": "checkbox", "id": "show_tile_copy", "label": "Show text overlay on hero tiles", "default": false },
     { "type": "product", "id": "hero_product", "label": "Hero product" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
     { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow", "default": "CUSTOM PROMOTIONAL PRODUCTS" },
