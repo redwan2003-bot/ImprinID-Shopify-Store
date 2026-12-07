@@ -212,7 +212,8 @@
         "tool_support"
       ],
       "settings": {
-        "hero_product": "20l-rtic-road-trip-water-resistant-laptop-backpack-11-x-20-x-8",
+        "hero_product": "lny01-1-nylon-lanyards",
+        "hero_link": "shopify://collections/all-lanyards-id-products",
         "hero_image": "shopify://shop_images/2609-HPB-1670x940-LAN_3238bf6d-ddcb-4f65-aadb-3eee730fb9c8_040214.png",
         "hero_eyebrow": "CUSTOM PROMOTIONAL PRODUCTS",
         "hero_heading": "Build your brand with products people keep",
@@ -226,7 +227,7 @@
         "merch_button_link": "/collections/all",
         "top_heading": "Top Sellers",
         "top_link_label": "Shop all",
-        "top_collection": "all",
+        "top_collection": "all-lanyards-id-products",
         "products_to_show": 8
       }
     }

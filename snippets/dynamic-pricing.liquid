@@ -115,6 +115,25 @@
     {{ 'dynamic_pricing.unsupported_product' | t }}
   </p>
 
+  <div class="imprintid-pricing__actions imprintid-pricing__unavailable-actions" data-imprintid-pricing-unavailable-actions hidden>
+    <div class="imprintid-pricing__button-row">
+      <button
+        type="button"
+        class="imprintid-pricing__btn imprintid-pricing__btn--primary imprintid-pricing__btn--quote-primary"
+        data-imprintid-pricing-request-quote
+      >
+        {{ 'dynamic_pricing.request_quote' | t | default: 'Request Quote' }}
+      </button>
+      <button
+        type="button"
+        class="imprintid-pricing__btn imprintid-pricing__btn--tertiary imprintid-pricing__btn--info"
+        data-imprintid-pricing-request-info
+      >
+        {{ 'dynamic_pricing.request_info' | t | default: 'Request Info' }}
+      </button>
+    </div>
+  </div>
+
   <p class="imprintid-pricing__loading" data-imprintid-pricing-loading hidden aria-live="polite">
     {{ 'dynamic_pricing.loading_options' | t }}
   </p>
@@ -274,8 +293,9 @@
       </div>
       <p class="imprintid-pricing__add-to-cart-status" data-imprintid-pricing-add-to-cart-status aria-live="polite"></p>
     </div>
+  </div>
 
-    <dialog class="imprintid-pricing__modal" data-imprintid-pricing-info-modal>
+  <dialog class="imprintid-pricing__modal" data-imprintid-pricing-info-modal>
       <div class="imprintid-pricing__modal-dialog">
         <div class="imprintid-pricing__modal-header">
           <h4>Request Information</h4>
@@ -342,7 +362,6 @@
         </form>
       </div>
     </dialog>
-  </div>
 </div>
 
 {{ 'dynamic-pricing.css' | asset_url | stylesheet_tag }}

@@ -9,7 +9,7 @@
 <section class="ii-home{% unless section.settings.show_tile_copy %} ii-home--hide-tile-copy{% endunless %}">
   <div class="ii-home__shell">
     <div class="ii-hero">
-      <a class="ii-hero__primary" href="{{ hero_product.url | default: routes.all_products_collection_url }}">
+      <a class="ii-hero__primary" href="{{ section.settings.hero_link | default: hero_product.url | default: routes.all_products_collection_url }}">
         {% if section.settings.hero_image != blank %}
           {{ section.settings.hero_image | image_url: width: 1800 | image_tag: widths: '640, 960, 1280, 1800', sizes: '(min-width: 900px) 62vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.hero_heading }}
         {% elsif hero_product.featured_image != blank %}
@@ -303,6 +303,7 @@
     { "type": "header", "content": "Hero" },
     { "type": "checkbox", "id": "show_tile_copy", "label": "Show text overlay on hero tiles", "default": false },
     { "type": "product", "id": "hero_product", "label": "Hero product" },
+    { "type": "url", "id": "hero_link", "label": "Hero link" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
     { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow", "default": "CUSTOM PROMOTIONAL PRODUCTS" },
     { "type": "text", "id": "hero_heading", "label": "Hero heading", "default": "Build your brand with products people keep" },
