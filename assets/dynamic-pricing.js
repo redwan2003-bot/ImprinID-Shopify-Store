@@ -2642,7 +2642,17 @@ import {
     this.els.addToCart.textContent = t(this.root, MESSAGES.addingToCart);
     this.els.addToCartStatus.textContent = "";
 
-    fetch("/cart/add.js", {
+    var configProperties = {};
+    if (this.sku) configProperties["Product SKU"] = this.sku;
+    configProperties["Quantity"] = String(quantity.value) + " units";
+    if (this.els.colorWrap && !this.els.colorWrap.hidden && this.els.color && this.els.color.value) { var selectedColorOption = this.els.color.options[this.els.color.selectedIndex]; configProperties["Product Color"] = selectedColorOption ? selectedColorOption.textContent.trim() : this.els.color.value; }
+    if (this.els.production && this.els.production.value) { var selectedProdOption = this.els.production.options[this.els.production.selectedIndex]; configProperties["Production"] = selectedProdOption ? selectedProdOption.textContent.trim() : this.els.production.value; }
+    var mergedProperties = Object.assign({}, configProperties, pricingProperties);
+    var approvedTotalCents = self.cartPricing && self.cartPricing.totalPriceCents ? Number(self.cartPricing.totalPriceCents) : 0;
+    var cartRoot = window.Shopify && window.Shopify.routes && window.Shopify.routes.root ? window.Shopify.routes.root : "";
+    if (cartRoot && cartRoot.charAt(cartRoot.length - 1) === "/") cartRoot = cartRoot.slice(0, -1);
+    var cartAddUrl = cartRoot + "/cart/add.js";
+    fetch(cartAddUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
@@ -2650,7 +2660,7 @@ import {
           {
             id: submittedVariantId,
             quantity: quantity.value,
-            properties: pricingProperties,
+            properties: mergedProperties,
           },
         ],
       }),
@@ -2664,6 +2674,16 @@ import {
         self.addToCartBusy = false;
         self.els.addToCart.disabled = !self.cartPricing;
         if (result.ok) {
+          var addedItem = result.body && result.body.items && result.body.items[0];
+          var addedPriceCents = addedItem ? Number(addedItem.price) : null;
+          if (approvedTotalCents > 0 && addedPriceCents === 0 && addedItem && addedItem.key) {
+            var cartChangeUrl = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root ? window.Shopify.routes.root.replace(/\/$/, "") : "") + "/cart/change.js";
+            fetch(cartChangeUrl, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ id: addedItem.key, quantity: 0 }) });
+            self.els.addToCart.setAttribute("data-state", "error");
+            self.els.addToCart.textContent = t(self.root, MESSAGES.addToCart);
+            self.els.addToCartStatus.textContent = t(self.root, MESSAGES.addToCartNeedsQuote, "This configuration requires a quote — please try again.");
+            return;
+          }
           self.els.addToCart.setAttribute("data-state", "success");
           self.els.addToCart.textContent = t(self.root, MESSAGES.addedToCart);
           self.els.addToCartStatus.textContent = "";
